@@ -1,0 +1,10 @@
+store,model,RMSE,MAE
+CA_2,naive (28 days ago),2.6854,1.4028
+CA_2,28-day average,2.2073,1.1843
+CA_2,LightGBM,2.0932,1.1401
+CA_3,naive (28 days ago),3.5845,1.7174
+CA_3,28-day average,2.954,1.449
+CA_3,LightGBM,2.6715,1.3934
+CA_4,naive (28 days ago),1.9206,0.9647
+CA_4,28-day average,1.485,0.8105
+CA_4,LightGBM,1.4426,0.8054
