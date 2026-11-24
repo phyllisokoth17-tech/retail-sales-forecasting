@@ -42,7 +42,7 @@ no_ss = pred_sum                    # forecast only
 
 print(f"Target service level: {SERVICE:.0%}  (z = {Z:.3f}, lead time = {LEAD_TIME} days)")
 print("\nBacktest on the last 28 days (rolling 7-day windows):")
-for name, stock in [("Forecast only", no_ss), ("Forecast = safety stock", with_ss)]:
+for name, stock in [("Forecast only", no_ss), ("Forecast + safety stock", with_ss)]:
     hit = (true_sum <= stock).values.mean()
     excess = (stock - true_sum).clip(lower=0).values.mean()
     short = (true_sum - stock).clip(lower=0).values.mean()
@@ -52,11 +52,12 @@ for name, stock in [("Forecast only", no_ss), ("Forecast = safety stock", with_s
 # Recommendations for the first window
 first = pred_sum.index[0]
 rec = pd.DataFrame({
-    "forecast_7d": pred_sum.loc[first],
-    "daily_error_sd": sigma.reindex(pred_sum.columns),
-    "safety_stock": safety,
-})
-rec["recorder_point"] = rec["forecast_7d"] = rec["safety_stock"]
+    "forecast_7d": pred_sum.loc[first].values,
+    "daily_error_sd": sigma.reindex(pred_sum.columns).values,
+    "safety_stock": safety.values,
+}, index=pred_sum.columns)
+rec["reorder_point"] = rec["forecast_7d"] + rec["safety_stock"]
+assert (rec["reorder_point"] >= rec["forecast_7d"]).all()
 rec = rec.round(2).sort_values("forecast_7d", ascending=False)
 rec.to_csv("reports/inventory_recommendations.csv")
 print("\nTop 10 items by 7-day forecast:")
