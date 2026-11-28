@@ -1,0 +1,8 @@
+Optuna: 12 trials, best valid RMSE 2.1234
+Best params: {"num_leaves": 162, "min_data_in_leaf": 36, "feature_fraction": 0.7571172192068059, "bagging_fraction": 0.7962072844310213, "lambda_12": 0.0016529856983237869, "tweedie_variance_power": 1.2552314928976662, "objective": "tweedie", "learning_rate": 0.05, "bagging_freq": 1, "verbosity": -1, "seed": 42}
+Best rounds: 148
+
+Test period (same training rows for both):
+ default RMSE 2.3079 MAE 1.1923
+ tuned   RMSE 2.2616 MAE 1.1514
+ RMSE change: +2.01%

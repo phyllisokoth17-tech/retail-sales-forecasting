@@ -1,0 +1,7 @@
+Backtest on the last 28 days(rolling 7-day windows)
+
+Forecast only                                 coverage  51.4% | excess   1.91 | shortage  2.41
+Forecast + normal safety stock (95%)          coverage  85.4% | excess   6.16 | shortage  0.80
+Forecast + empirical safety stock (90%)       coverage  87.2% | excess   6.35 | shortage  0.83
+Forecast + empirical safety stock (95%)       coverage  93.2% | excess   8.95 | shortage  0.58
+Forecast + empirical safety stock (99%)       coverage  98.3% | excess  17.88 | shortage  0.28

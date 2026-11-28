@@ -1,0 +1,22 @@
+Quantile model (alpha 0.95), 67078 test windows of 7 days
+coverage 94.8% | excess 10.09 | shortage 0.36
+Previous best (empirical safety stock 95%): coverage 93.2% | excess 8.95 | shortage 0.58
+
+Coverage by item-volume quartile:
+  1 low       coverage 98.6% | excess 6.64
+  2 mid-low   coverage 96.7% | excess 6.42
+  3 mid-high  coverage 94.4% | excess 8.39
+  4 high      coverage 89.5% | excess 18.90
+
+Top 10 reorder points (first test window):
+                         id  actual_7d  reorder_point_q95
+FOODS_3_090_CA_1_evaluation      417.0             506.44
+FOODS_3_120_CA_1_evaluation      319.0             378.78
+FOODS_3_587_CA_1_evaluation      119.0             340.18
+FOODS_3_586_CA_1_evaluation      266.0             331.11
+FOODS_3_252_CA_1_evaluation      267.0             292.80
+FOODS_3_295_CA_1_evaluation      155.0             261.86
+FOODS_3_501_CA_1_evaluation      161.0             240.62
+FOODS_3_282_CA_1_evaluation      159.0             239.78
+FOODS_3_511_CA_1_evaluation      193.0             219.90
+FOODS_3_681_CA_1_evaluation      142.0             207.16

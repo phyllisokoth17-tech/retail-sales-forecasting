@@ -2,3 +2,7 @@
 data/
 __pycache__/
 .ipynb_checkpoints/
+reports/results_summary.txt
+.pytest_cache/
+reports/results_summary*.txt
+reports/errors.txt

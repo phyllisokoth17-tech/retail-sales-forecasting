@@ -1,0 +1,19 @@
+Rolling-origin CV (training uses every 2nd day, 277 rounds)
+
+RMSE by fold:
+model      avg28    lgbm   naive  gain_%
+fold_end                                
+1885      2.3044  2.2148  2.9278  3.8842
+1913      2.3053  2.1272  2.8627  7.7260
+1941      2.4221  2.2457  2.9357  7.2830
+
+MAE by fold:
+model      avg28    lgbm   naive  gain_%
+fold_end                                
+1885      1.1304  1.1095  1.3340  1.8451
+1913      1.1474  1.1078  1.3386  3.4524
+1941      1.2048  1.1503  1.4102  4.5180
+
+RMSE gain vs 28-day average: mean 6.3%, std 2.1%, min 3.9%
+MAE gain: mean 3.3%, std 1.3%, min 1.8%
+LightGBM beats the 28-day average in3 of 3 folds (RMSE)
