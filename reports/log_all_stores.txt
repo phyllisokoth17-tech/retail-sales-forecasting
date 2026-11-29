@@ -1,0 +1,26 @@
+skip CA_1
+skip CA_2
+skip CA_3
+skip CA_4
+skip TX_1
+skip TX_2
+skip TX_3
+skip WI_1
+skip WI_2
+skip WI_3
+
+RMSE by store and gain of LightGBM over the 28-day average:
+model  28-day average  LightGBM  naive (28 days ago)  gain_%
+store                                                       
+CA_1           2.4221    2.2616               2.9357  6.6265
+CA_2           2.2073    2.1033               2.6854  4.7116
+CA_3           2.9540    2.6820               3.5845  9.2079
+CA_4           1.4850    1.4445               1.9206  2.7273
+TX_1           1.8988    1.8291               2.3299  3.6707
+TX_2           2.0381    1.9776               2.4967  2.9685
+TX_3           2.1665    2.1169               2.5754  2.2894
+WI_1           1.8758    1.7497               2.2915  6.7225
+WI_2           3.3484    3.1808               4.1026  5.0054
+WI_3           2.2591    2.0872               2.7013  7.6092
+
+Mean gain 5.2% | min 2.3% | max 9.2% | wins in 10 of 10 stores

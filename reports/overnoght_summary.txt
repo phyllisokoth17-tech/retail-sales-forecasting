@@ -1,0 +1,79 @@
+===== all_stores (exit 0, 0 min) =====
+skip CA_1
+skip CA_2
+skip CA_3
+skip CA_4
+skip TX_1
+skip TX_2
+skip TX_3
+skip WI_1
+skip WI_2
+skip WI_3
+
+RMSE by store and gain of LightGBM over the 28-day average:
+model  28-day average  LightGBM  naive (28 days ago)  gain_%
+store                                                       
+CA_1           2.4221    2.2616               2.9357  6.6265
+CA_2           2.2073    2.1033               2.6854  4.7116
+CA_3           2.9540    2.6820               3.5845  9.2079
+CA_4           1.4850    1.4445               1.9206  2.7273
+TX_1           1.8988    1.8291               2.3299  3.6707
+TX_2           2.0381    1.9776               2.4967  2.9685
+TX_3           2.1665    2.1169               2.5754  2.2894
+WI_1           1.8758    1.7497               2.2915  6.7225
+WI_2           3.3484    3.1808               4.1026  5.0054
+WI_3           2.2591    2.0872               2.7013  7.6092
+
+Mean gain 5.2% | min 2.3% | max 9.2% | wins in 10 of 10 stores
+
+===== tune_lomg (exit 0, 20 min) =====
+Optuna: 60 trials, best valid RMSE 2.1103
+Best params: {"tweedie_variance_power": 1.382310675056365, "num_leaves": 372, "min_data_in_leaf": 53, "feature_fraction": 0.5025979201659221, "bagging_fraction": 0.9619131994499962, "lambda_l2": 3.3098699097372397, "lambda_l1": 0.007344661186381321, "objective": "tweedie", "learning_rate": 0.05, "bagging_freq": 1, "verbosity": -1, "seed": 42}
+
+Test period (same training rows, early stopping on validation for both):
+  default  RMSE 2.2616  MAE 1.1574  rounds 326
+  tuned    RMSE 2.2598  MAE 1.1489  rounds 164
+  RMSE change: +0.08%
+
+f===== {f} =====
+store,model,RMSE,MAE
+CA_1,naive (28 days ago),2.9357,1.4102
+CA_1,28-day average,2.4221,1.2048
+CA_1,LightGBM,2.2616,1.1574
+CA_2,naive (28 days ago),2.6854,1.4028
+CA_2,28-day average,2.2073,1.1843
+CA_2,LightGBM,2.1033,1.1408
+CA_3,naive (28 days ago),3.5845,1.7174
+CA_3,28-day average,2.954,1.449
+CA_3,LightGBM,2.682,1.3798
+CA_4,naive (28 days ago),1.9206,0.9647
+CA_4,28-day average,1.485,0.8105
+CA_4,LightGBM,1.4445,0.8028
+TX_1,naive (28 days ago),2.3299,1.0477
+TX_1,28-day average,1.8988,0.9016
+TX_1,LightGBM,1.8291,0.8889
+TX_2,naive (28 days ago),2.4967,1.1835
+TX_2,28-day average,2.0381,1.0106
+TX_2,LightGBM,1.9776,1.0291
+TX_3,naive (28 days ago),2.5754,1.192
+TX_3,28-day average,2.1665,1.0291
+TX_3,LightGBM,2.1169,1.0386
+WI_1,naive (28 days ago),2.2915,1.2075
+WI_1,28-day average,1.8758,1.0265
+WI_1,LightGBM,1.7497,0.9848
+WI_2,naive (28 days ago),4.1026,1.5319
+WI_2,28-day average,3.3484,1.2857
+WI_2,LightGBM,3.1808,1.2266
+WI_3,naive (28 days ago),2.7013,1.1828
+WI_3,28-day average,2.2591,1.0151
+WI_3,LightGBM,2.0872,0.9667
+
+
+f===== {f} =====
+Optuna: 60 trials, best valid RMSE 2.1103
+Best params: {"tweedie_variance_power": 1.382310675056365, "num_leaves": 372, "min_data_in_leaf": 53, "feature_fraction": 0.5025979201659221, "bagging_fraction": 0.9619131994499962, "lambda_l2": 3.3098699097372397, "lambda_l1": 0.007344661186381321, "objective": "tweedie", "learning_rate": 0.05, "bagging_freq": 1, "verbosity": -1, "seed": 42}
+
+Test period (same training rows, early stopping on validation for both):
+  default  RMSE 2.2616  MAE 1.1574  rounds 326
+  tuned    RMSE 2.2598  MAE 1.1489  rounds 164
+  RMSE change: +0.08%

@@ -1,0 +1,14 @@
+{
+  "tweedie_variance_power": 1.382310675056365,
+  "num_leaves": 372,
+  "min_data_in_leaf": 53,
+  "feature_fraction": 0.5025979201659221,
+  "bagging_fraction": 0.9619131994499962,
+  "lambda_l2": 3.3098699097372397,
+  "lambda_l1": 0.007344661186381321,
+  "objective": "tweedie",
+  "learning_rate": 0.05,
+  "bagging_freq": 1,
+  "verbosity": -1,
+  "seed": 42
+}

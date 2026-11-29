@@ -1,0 +1,22 @@
+data_dir: data
+reports_dir: reports
+stores: [CA_1]
+horizon: 28
+train_end: 1885
+valid_end: 1913
+lags: [28, 35, 42, 56]
+rolling_windows: [7, 14, 28]
+lead_time: 7
+service_level: 0.95
+lgbm:
+  objectve: tweedie
+  tweedie_variance_power: 1.1
+  learning_rate: 0.05
+  num_leaves: 63
+  min_data_in_leaf: 100
+  feature_fraction: 0.8
+  bagging_fraction: 0.8
+  baggibg_freq: 1
+  seed: 42
+  num_boost_round: 600
+  early_stopping_rounds: 50

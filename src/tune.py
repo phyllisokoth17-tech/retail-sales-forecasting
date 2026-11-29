@@ -27,7 +27,7 @@ def objective(trial):
         feature_fraction=trial.suggest_float("feature_fraction", 0.5, 1.0),
         bagging_fraction=trial.suggest_float("bagging_fraction", 0.5, 1.0),
         bagging_freq=1,
-        lambda_12=trial.suggest_float("lambda_12", 1e-3, 50, log=True),
+        lambda_l2=trial.suggest_float("lambda_l2", 1e-3, 50, log=True),
         metric="rmse", verbosity=-1, seed=42)
     dtr = lgb.Dataset(tr_fast[FEATURES], tr_fast["sales"], categorical_feature=CAT)
     dva = lgb.Dataset(va[FEATURES], va["sales"], categorical_feature=CAT,

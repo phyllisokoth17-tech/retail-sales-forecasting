@@ -137,11 +137,54 @@ Example reorder points, first 7-day window of the test period (days 1914-1920):
 - Forecasts are point forecasts, with no prediction intervals.
 - Lead time and service target are assumed, not taken from supplier data.
 
+## Round 2 results (CA_1)
+
+### Rolling-origin cross-validation
+Three 28-day test windows (ending at days 1885, 1913, 1941), retrained for
+each window on earlier data only (every second day, 277 rounds).
+
+| Fold end | RMSE 28-day avg | RMSE LightGBM | RMSE gain | MAE gain |
+|---|---|---|---|---|
+| 1885 | 2.3044 | 2.2148 | 3.9% | 1.8% |
+| 1913 | 2.3053 | 2.1272 | 7.7% | 3.5% |
+| 1941 | 2.4221 | 2.2457 | 7.3% | 4.5% |
+
+LightGBM beats the 28-day average in 3 of 3 folds. RMSE gain: mean 6.3%,
+std 2.1%, minimum 3.9%. MAE gain: mean 3.3%, std 1.3%, minimum 1.8%. The gain
+is real but modest, and its size depends on the window.
+
+### Quantile reorder points
+A LightGBM model with a quantile objective (alpha 0.95) predicts 7-day demand
+directly, with no normal-curve assumption. Backtest on 67,078 rolling 7-day
+windows:
+
+| Policy | Coverage | Avg excess | Avg shortage |
+|---|---|---|---|
+| Empirical safety stock (95%) | 93.2% | 8.95 | 0.58 |
+| Quantile model (95%) | 94.8% | 10.09 | 0.36 |
+
+| Item volume | Coverage | Avg excess |
+|---|---|---|
+| Low | 98.6% | 6.64 |
+| Mid-low | 96.7% | 6.42 |
+| Mid-high | 94.4% | 8.39 |
+| High | 89.5% | 18.90 |
+
+The quantile model reaches the 95% target overall, but coverage falls to 89.5%
+for the highest-volume quartile, which carries most units, and over-covers
+low-volume items (98.6%). Next step: calibrate the quantile per volume band.
+
+### Hyperparameter tuning
+Optuna (12 trials, tuned on the validation period only) changed three things
+most: Tweedie variance power 1.26 (from 1.10), 162 leaves (from 63) and
+min_data_in_leaf 36 (from 100). On the test period, with the same training
+rows for both runs, test RMSE improved from 2.3079 to 2.2616 (+2.0%) and MAE
+from 1.1923 to 1.1514.
+
 ## Next steps
-1. Quantile LightGBM (alpha 0.95) to set reorder points directly.
-2. Rolling-origin cross-validation over several 28-day windows.
-3. Hyperparameter tuning, scored on those windows.
-4. Refactor into a package with a config file, logging and CI.
+1. Per-volume-band calibration of the quantile model.
+2. Full 12-level WRMSSE across aggregation levels.
+3. Refactor into a package with a config file and logging.
 
 ## How to run
 
@@ -154,3 +197,5 @@ python -m pytest tests -q
 
 Download calendar.csv, sell_prices.csv and sales_train_evaluation.csv from the
 Kaggle M5 competition into a data/ folder first.
+
+Dashboard: 'pip install streamlit' then 'streamlit run src/app.py'
