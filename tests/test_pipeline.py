@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from features import time_split  # noqa: E402
 
-DATA = ROOT / "data" / "features-CA_1.pkl"
+DATA = ROOT / "data" / "features_CA_1.pkl"
 pytestmark = pytest.mark.skipif(not DATA.exists(), reason="no data in CI")
 
 

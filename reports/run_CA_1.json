@@ -1,0 +1,23 @@
+{
+  "store": "CA_1",
+  "rows": {
+    "train": 4446791,
+    "valid": 85360,
+    "test": 85372
+  },
+  "best_iteration": 348,
+  "scores": {
+    "naive (28 days ago)": {
+      "RMSE": 2.9357,
+      "MAE": 1.4102
+    },
+    "28-day average": {
+      "RMSE": 2.4221,
+      "MAE": 1.2048
+    },
+    "LightGBM": {
+      "RMSE": 2.2274,
+      "MAE": 1.1533
+    }
+  }
+}
