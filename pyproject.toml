@@ -1,0 +1,30 @@
+[buils-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retail-forecast"
+version = "1.0.0"
+description = "Retail demand forecasting and inventory policy on the M5 dataset"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scipy", "lightgbm", "pyyaml"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff", "mypy"]
+
+[project.scripts]
+retail-forecast = "retail_forecast.cli:main"
+
+[tool.setuptools]
+packages = ["retail_forecast"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
